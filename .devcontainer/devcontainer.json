@@ -1,0 +1,19 @@
+{
+  "name": "Windows 11",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "runArgs": [
+    "--device=/dev/kvm",
+    "--device=/dev/net/tun",
+    "--cap-add=NET_ADMIN"
+  ],
+  "forwardPorts": [8006, 3389],
+  "portsAttributes": {
+    "8006": { "label": "Windows Web", "onAutoForward": "notify" },
+    "3389": { "label": "Windows RDP", "onAutoForward": "ignore" }
+  },
+  "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
+  "postStartCommand": "bash -c 'for i in $(seq 1 30); do docker info >/dev/null 2>&1 && break; sleep 2; done; docker compose -f windows11.yml up -d'"
+}
