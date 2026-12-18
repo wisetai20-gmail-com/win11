@@ -3,7 +3,7 @@ services:
     container_name: windows
     image: dockurr/windows
     environment:
-      VERSION: "11"
+      VERSION: "11l"
       RAM_SIZE: "half"
       DISK_SIZE: "max"
       DISK_MINIMUM: "1G"
