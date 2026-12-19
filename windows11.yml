@@ -5,7 +5,7 @@ services:
     environment:
       VERSION: "11l"
       RAM_SIZE: "half"
-      DISK_SIZE: "max"
+      DISK_SIZE: "11G"
       DISK_MINIMUM: "1G"
       CPU_CORES: "max"
     devices:
